@@ -5,9 +5,11 @@ AD-käyttäjiä on helppo lisätä Excel-tiedostojen perusteella. Henkilötietoj
 <img width="1352" height="296" alt="image" src="https://github.com/user-attachments/assets/fdd71225-22f7-4ee5-aaea-ff23a44a3d9b" />
 
 
-```
 # Skripti, jolla luodaan käyttäjätilit CSV-tiedostosta
 
+Käyttäjän lisääminen olemassa olevaan käyttäjäryhmään on helppo toteuttaa käyttjän ns. Pre Windows 2000 -käyttäjätunnuksen (NetBIOS-tunnuksen) perusteella. Tunnukset tallennetaan yhden sarakkeen Excel-taulukkoon. Sarakkeen otsikoksi annetaan vastaava Powershell-termi `SamAccountName`. Taulukko tallennetaan CSV-muodossa.
+
+```sql
 $Password = ConvertTo-SecureString "Q2werty7" -AsPlainText -Force
 
 $UserData = Import-Csv -Path "C:\Users\Administrator\Documents\NewUsers.csv" `
@@ -22,7 +24,7 @@ $UserData | New-ADUser -AccountPassword $Password -Enabled 1
 
 <img width="742" height="229" alt="image" src="https://github.com/user-attachments/assets/0f6bc521-66ee-41cd-b909-d7f8a0f46281" />
 
-```
+```sql
 # Luodaan uusi ryhmä projektille
 
 # Kysytään luotavan ryhmän nimi
@@ -53,7 +55,7 @@ foreach($Jäsen in $JäsenLista)
 
 <img width="855" height="216" alt="image" src="https://github.com/user-attachments/assets/050601b3-f141-4366-a499-e0df780d1b8d" />
 
-```
+```sql
 # Poistetaan AD:n käyttäjätilejä CSV-tiedoston perusteella
 
 $Polku = Read-Host "Tiedosto, josta poistettavat henkilöt löytyvät on"
