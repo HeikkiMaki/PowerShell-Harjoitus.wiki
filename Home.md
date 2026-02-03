@@ -69,3 +69,39 @@ foreach($Henkilö in $Henkilölista)
     Write-Warning "Poistettiin käyttäjä $Identity"
 }
 ```
+
+# Ryhmien ja niiden jäsenten dokumentointi
+
+```sql
+# Skripti AD:n ryhmien ja niiden jäsenten dokumentointiin
+# =======================================================
+
+# Kysytään käyttäjältä, mihin tiedot tallennetaan
+$CsvTiedosto = Read-Host "Anna tiedoston nimi ja polku"
+
+# Tallennetaan ryhmät muuttujaan
+$Ryhmät = Get-ADGroup -Filter *
+
+# Luodaan vektorimuuttuja, johon tulokset sijoitetaan
+$Tulokset = @()
+
+# Otetaan ryhmät yksitellen käsittelyyn silmukassa
+forEach($Ryhmä in $Ryhmät)
+{
+    # Tallennetaan ryhmän jäsenet muuttujaan
+    $Jäsenet = Get-ADGroupMember -Identity $Ryhmä.SamAccountName
+    Write-Host "Haetaan jäsentiedot ryhmästä $Ryhmä"
+    # Luodaan silmukka, jossa käsitellään jäsenet yksitellen
+    forEach($Jäsen in $Jäsenet)
+    {
+        $Tulos = New-Object -TypeName PSObject
+        $Tulos | Add-Member -MemberType NoteProperty -Name Ryhmä -Value $Ryhmä.SamAccountName
+        $Tulos | Add-Member -MemberType NoteProperty -Name Nimi -Value $Jäsen.name
+        $Tulos | Add-Member -MemberType NoteProperty -Name Tunnus -Value $Jäsen.SamAccountName
+        $Tulokset = $Tulokset + $Tulos 
+    }
+}
+
+$Tulokset | Export-Csv -Path $CsvTiedosto -Delimiter ";" -Encoding Unicode
+Write-Host "Ryhmät ja niiden jäsenet tallennettu tiedostoon $CsvTiedosto"
+```
