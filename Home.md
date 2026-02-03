@@ -72,20 +72,26 @@ foreach($Henkilö in $Henkilölista)
 
 # Ryhmien ja niiden jäsenten dokumentointi
 
+Ryhmien ja niiden jäsenten dokumentointi vaatii kaksi sisäkkäistä `forEach`-silmukkaa. Ulommassa silmukassa haetaan ryhmät AD:sta ja sisemmässä luetaan kunkin ryhmän jäsenen tiedot. Ryhmän ja jäsenen nimitiedot tallennetaan uuteen objektiin. Objekti lisätään vektoriin. Lopuksi vektori putkitetaan CSV-tiedoston luontikomennolle.
+
+
+
 ```powershell
 # Skripti AD:n ryhmien ja niiden jäsenten dokumentointiin
 # =======================================================
 
 # Kysytään käyttäjältä, mihin tiedot tallennetaan
+
 $CsvTiedosto = Read-Host "Anna tiedoston nimi ja polku"
 
 # Tallennetaan ryhmät muuttujaan
 $Ryhmät = Get-ADGroup -Filter *
 
-# Luodaan vektorimuuttuja, johon tulokset sijoitetaan
+# Luodaan tyhjä vektorimuuttuja, johon tulokset sijoitetaan
 $Tulokset = @()
 
 # Otetaan ryhmät yksitellen käsittelyyn silmukassa
+
 forEach($Ryhmä in $Ryhmät)
 {
     # Tallennetaan ryhmän jäsenet muuttujaan
